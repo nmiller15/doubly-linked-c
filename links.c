@@ -24,6 +24,7 @@ node *find(char *v, doubly_linked_list *l);
 void delete(node *n, doubly_linked_list *l);
 node *create_node(const char *s);
 void print_list(doubly_linked_list *l);
+void free_list(doubly_linked_list *l);
 
 int main ()
 {
@@ -53,13 +54,14 @@ int main ()
 
     delete(node3, l);
     print_list(l);
+
+    free_list(l);
 }
 
 node *create_node(const char *s)
 {
     node *n = malloc(sizeof(node));
     if (!n) return NULL;
-    n->value = malloc(sizeof(N));
     n->value = strdup(s);
     n->next = NULL;
     n->prev = NULL;
@@ -146,4 +148,19 @@ void print_list(doubly_linked_list *l)
         current = current->next;
     }
     printf(" | TAIL\n");
+}
+
+void free_list(doubly_linked_list *l)
+{
+    if (l == NULL) return;
+
+    node *current = l->head;
+
+    while (current != NULL)
+    {
+        node *n = current->next;
+        free(current->value);
+        free(current);
+    }
+    free(l);
 }
